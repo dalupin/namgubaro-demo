@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>남구바로 (NamguBaro) - 대구 남구 AI 행정·복지 안내 플랫폼</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f5f7;
+    --bg-pearl: #fafafc;
+    --ink: #1d1d1f;
+    --ink-80: #333333;
+    --ink-48: #7a7a7a;
+    --blue: #0071e3;
+    --blue-dark: #0066cc;
+    --blue-tint: #eef5fc;
+    --black: #000000;
+    --dark-card: #272729;
+    --blue-on-dark: #2997ff;
+    --warn-bg: #fff4e5;
+    --warn-ink: #8a4b00;
+    --ok-bg: #eaf6ee;
+    --ok-ink: #146c2e;
+    --hold-bg: #f5f5f7;
+    --hold-ink: #1d1d1f;
+    --hairline: #e0e0e0;
+    --rowline: #f0f0f0;
+    --base-size: 17px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "SF Pro Display", "SF Pro Text", "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.large-mode {
+    --base-size: 21px;
+  }
+
+  /* Global Header */
+  .topbar {
+    background: var(--black);
+    color: #ffffff;
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: #cccccc;
+  }
+
+  .mode-switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn-tab {
+    background: #272729;
+    color: #cccccc;
+  }
+  .btn-tab.active {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .btn-light {
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+  .btn-light:hover {
+    background: #e8e8ed;
+  }
+  .btn-blue {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .btn-blue:hover {
+    background: var(--blue-dark);
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  /* AI Basic Act Notice Strip */
+  .ai-notice {
+    background: var(--bg-soft);
+    color: var(--ink-80);
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+  .ai-notice-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-tag {
+    display: inline-block;
+    background: var(--blue-tint);
+    color: var(--blue-dark);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Section surfaces (borderless contrast) */
+  .surface-soft {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .surface-pearl {
+    background: var(--bg-pearl);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .surface-dark {
+    background: var(--black);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .surface-dark .section-label {
+    color: var(--blue-on-dark);
+  }
+  h1, h2, h3 {
+    margin: 0 0 10px 0;
+    letter-spacing: -0.3px;
+  }
+  h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+  h2 { font-size: 21px; font-weight: 600; line-height: 1.28; }
+  h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  p { margin: 0 0 10px 0; }
+  .muted { color: var(--ink-48); font-size: 14px; }
+  .surface-dark .muted { color: #cccccc; }
+
+  /* Citizen Controls Grid */
+  .dong-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+  }
+  @media (max-width: 780px) {
+    .dong-bar { grid-template-columns: 1fr; }
+  }
+  select, input[type="text"], input[type="number"] {
+    font-family: inherit;
+    font-size: inherit;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #ffffff;
+    color: var(--ink);
+    width: 100%;
+  }
+
+  /* Quick Scenario Grid */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .scenario-btn {
+    text-align: left;
+    background: #ffffff;
+    color: var(--ink);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+  }
+  .scenario-btn:hover, .scenario-btn.active {
+    background: var(--blue-tint);
+  }
+  .scenario-cat {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .scenario-q {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Query Box */
+  .query-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 720px) {
+    .query-row { grid-template-columns: 1fr; }
+  }
+
+  /* Two-column layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Verdict Block */
+  .verdict-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .verdict-fix { background: var(--warn-bg); color: var(--warn-ink); }
+  .verdict-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .verdict-hold { background: var(--hold-bg); color: var(--hold-ink); }
+
+  .summary-list {
+    margin: 12px 0;
+    padding-left: 20px;
+  }
+  .summary-list li {
+    margin-bottom: 8px;
+  }
+
+  .source-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--ink-80);
+  }
+
+  .contact-strip {
+    background: var(--black);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue-on-dark);
+  }
+
+  /* Rule Engine Widget */
+  .rule-field {
+    margin-bottom: 12px;
+  }
+  .rule-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-80);
+    margin-bottom: 4px;
+  }
+  .rule-result {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .rule-item {
+    padding: 8px 0;
+  }
+
+  /* Table (allowed hairlines only) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-48);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--rowline);
+    vertical-align: top;
+  }
+
+  /* KPI tiles */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi-tile {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1.15;
+    margin: 4px 0;
+  }
+  .kpi-lbl {
+    font-size: 13px;
+    color: var(--ink-48);
+  }
+
+  /* Admin queue item */
+  .queue-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .queue-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .status-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .st-pending { background: var(--warn-bg); color: var(--warn-ink); }
+  .st-approved { background: var(--ok-bg); color: var(--ok-ink); }
+
+  .diff-box {
+    background: var(--bg-soft);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    margin: 10px 0;
+  }
+
+  /* Print Card Preview */
+  .flyer-preview {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .flyer-header {
+    background: var(--blue);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+
+  .footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    color: var(--ink-48);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">남구바로 NamguBaro</span>
+      <span class="brand-sub">대구광역시 남구 조례·고시 근거 기반 AI 행정·복지 안내 플랫폼</span>
+    </div>
+    <div class="mode-switch">
+      <button id="tabCitizen" class="btn btn-tab active" onclick="switchMode('citizen')">시민용 (큰 글씨·음성)</button>
+      <button id="tabOfficer" class="btn btn-tab" onclick="switchMode('officer')">공무원용 (13개 동 Admin)</button>
+      <button id="btnLarge" class="btn btn-light" onclick="toggleLarge()">큰 글씨 켜기</button>
+    </div>
+  </div>
+</header>
+
+<div class="ai-notice">
+  <div class="ai-notice-inner">
+    <div>
+      <span class="notice-tag">AI기본법 제31조 안내</span>
+      본 서비스는 남구 공식 조례·고시 위키와 규칙엔진을 결합해 참고 안내를 제공하며, 최종 자격·신청은 관할 동 행정복지센터 기준을 따름
+    </div>
+    <div id="syncBadge" class="muted">기준일: 2026. 11. 27. · 남구 로컬 위키 5개 시나리오 활성</div>
+  </div>
+</div>
+
+<!-- ==================== CITIZEN VIEW ==================== -->
+<main id="citizenView" class="container">
+
+  <section class="surface-soft">
+    <div class="section-label">1단계 · 내 거주 행정동 선택 (남구 13개 동)</div>
+    <div class="dong-bar">
+      <select id="dongSelect" onchange="onDongChange()"></select>
+      <button class="btn btn-dark" onclick="simulateVoice()">음성으로 묻기</button>
+      <button class="btn btn-light" onclick="readAloud()">안내 읽어주기</button>
+    </div>
+
+    <div class="query-row">
+      <input id="queryInput" type="text" placeholder="궁금한 소문이나 복지 질문을 입력하세요 (예: 남구 65세 이상 대상포진 다 무료예요?)" onkeydown="if(event.key==='Enter') handleFreeQuery()">
+      <button class="btn btn-blue" onclick="handleFreeQuery()">공식 근거 확인</button>
+      <button class="btn btn-light" onclick="resetQuery()">초기화</button>
+    </div>
+
+    <div class="scenario-grid" id="scenarioButtons"></div>
+  </section>
+
+  <div class="grid-2">
+    <!-- Left: Grounded Response Card -->
+    <section class="surface-soft" id="answerCard">
+      <div class="section-label">공식 조례·고시 대조 결과</div>
+      <div id="verdictBadge" class="verdict-badge verdict-fix">오안내 바로잡기</div>
+      <h2 id="answerTitle">질문을 선택하면 남구 공식 근거로 바로 확인해 드립니다.</h2>
+      <ul id="answerSummary" class="summary-list"></ul>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-light" onclick="toggleSource()">공식 조례·고시 원문 조각 보기</button>
+        <button class="btn btn-light" onclick="readAloud()">느린 음성 듣기</button>
+      </div>
+
+      <div id="sourceBox" class="source-box hidden"></div>
+
+      <div class="contact-strip">
+        <div>
+          <div style="font-size:13px; color:#cccccc;" id="dongLabel">선택한 창구: 봉덕3동 행정복지센터 복지팀</div>
+          <div class="contact-num" id="dongPhone">053-664-3771</div>
+          <div style="font-size:12px; color:#cccccc;" id="dongAddr">대구광역시 남구 중앙대로22길 100</div>
+        </div>
+        <button class="btn btn-blue" onclick="alertCall()">담당 창구 바로 연결</button>
+      </div>
+    </section>
+
+    <!-- Right: Deterministic Rule Engine -->
+    <aside class="surface-pearl">
+      <div class="section-label">2계층 · 결정론 자격·기준 판정 규칙엔진</div>
+      <h3>숫자·자격 판정은 AI 추측 없이 규칙으로 계산</h3>
+      <p class="muted">입력하신 조건은 기기 밖 서버로 전송·저장하지 않고 브라우저 안에서 즉시 계산함</p>
+
+      <div class="rule-field">
+        <label for="birthYear">출생연도 (예: 1958)</label>
+        <input id="birthYear" type="number" value="1958" min="1920" max="2010" oninput="runRuleEngine()">
+      </div>
+      <div class="rule-field">
+        <label for="incomeTier">가구·수급 구분</label>
+        <select id="incomeTier" onchange="runRuleEngine()">
+          <option value="basic">기초생활수급자·차상위계층</option>
+          <option value="general">일반 주민 (수급자 아님)</option>
+        </select>
+      </div>
+      <div class="rule-field">
+        <label for="careNeed">거동·주거·돌봄 필요 여부</label>
+        <select id="careNeed" onchange="runRuleEngine()">
+          <option value="solo_care">1인 가구 · 일상 돌봄/안전 확인 필요</option>
+          <option value="normal">일상생활 자립 가능</option>
+        </select>
+      </div>
+
+      <div id="ruleOutput" class="rule-result"></div>
+    </aside>
+  </div>
+
+</main>
+
+<!-- ==================== OFFICER VIEW ==================== -->
+<main id="officerView" class="container hidden">
+
+  <section class="kpi-row">
+    <div class="kpi-tile">
+      <div class="kpi-lbl">남구 1인 세대 비중 (2026. 10.)</div>
+      <div class="kpi-val">53.5%</div>
+      <div class="muted">42,452 / 79,350세대 (행안부)</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-lbl">남구 65세 이상 고령인구</div>
+      <div class="kpi-val">28.6%</div>
+      <div class="muted">대구 평균 23.2% 대비 +5.4%p</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-lbl">연동 행정복지센터</div>
+      <div class="kpi-val">13개 동</div>
+      <div class="muted">이천·봉덕1-3·대명1-6·9-11동</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-lbl">고시 변경 승인 대기</div>
+      <div class="kpi-val" id="pendingCount">2건</div>
+      <div class="muted">승인 즉시 시민 QR 화면 반영</div>
+    </div>
+  </section>
+
+  <section class="surface-soft">
+    <div class="section-label">고시 변경 알림 승인 큐 · 월 1회 1클릭 검수</div>
+    <h2>구청 고시·공고 변경 감지 내역</h2>
+    <p class="muted">아래 [승인 후 즉시 반영]을 누르면 시민용 '남구바로' 위키 데이터와 응답에 실시간으로 반영됨 (체험 가능)</p>
+    <div id="approvalQueue"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="surface-soft">
+      <div class="section-label">13개 동 반복 오안내 현황 (시나리오 모니터링)</div>
+      <h2>현장 창구 반복 오안내 질문 Top 5</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>분야</th>
+            <th>자주 들어오는 오인 질문</th>
+            <th>다발 동</th>
+            <th>오안내 차단 방식</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>대상포진</strong></td>
+            <td>65세 이상 전부 무료 접종인가요?</td>
+            <td>대명3·봉덕2동</td>
+            <td>조례 취약계층 기준 교정</td>
+          </tr>
+          <tr>
+            <td><strong>통합돌봄</strong></td>
+            <td>신청만 하면 전부 무료로 오나요?</td>
+            <td>봉덕3·이천동</td>
+            <td>돌봄통합지원법 자가진단 연계</td>
+          </tr>
+          <tr>
+            <td><strong>주거·고독사</strong></td>
+            <td>혼자 사는데 집수리·안부전화가 있나요?</td>
+            <td>대명6·9·10동</td>
+            <td>일사천리·AI안심올케어 연결</td>
+          </tr>
+          <tr>
+            <td><strong>보훈수당</strong></td>
+            <td>남구 보훈수당은 연령 제한이 없나요?</td>
+            <td>대명1·4·5동</td>
+            <td>남구 보훈조례·복지정책과 연결</td>
+          </tr>
+          <tr>
+            <td><strong>근거 없는 소문</strong></td>
+            <td>75세 이상 병원비 전액 현금 지급?</td>
+            <td>남구 전역</td>
+            <td>가드레일 답변 보류·창구 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="surface-pearl">
+      <div class="section-label">주민 안내 카드 1클릭 생성 미리보기</div>
+      <h3>동 게시판·고지서용 큰 글씨 카드</h3>
+      <div class="rule-field" style="margin-top:10px;">
+        <label for="flyerDong">대상 동 선택</label>
+        <select id="flyerDong" onchange="renderFlyer()"></select>
+      </div>
+      <div id="flyerBox" class="flyer-preview"></div>
+    </aside>
+  </div>
+
+</main>
+
+<div class="container" style="padding-top:0;">
+  <footer class="footer">
+    <div>남구바로 (NamguBaro) · 팀 올어바웃대구 · 2026 대구광역시 남구 AI 행정혁신 경진대회 프로토타입</div>
+    <div>개인정보(성명·주민번호·계좌번호) 비수집 원칙 준수 · 큐싱 방지 정적 거점 코드 적용</div>
+  </footer>
+</div>
+
+<script>
+const DONGS = [
+  { name: "봉덕3동", phone: "053-664-3771", addr: "대구광역시 남구 중앙대로22길 100" },
+  { name: "이천동", phone: "053-664-3711", addr: "대구광역시 남구 이천로28길 18" },
+  { name: "봉덕1동", phone: "053-664-3731", addr: "대구광역시 남구 봉덕로 51-2" },
+  { name: "봉덕2동", phone: "053-664-3751", addr: "대구광역시 남구 이천로10길 50" },
+  { name: "대명1동", phone: "053-664-3791", addr: "대구광역시 남구 두류공원로 38" },
+  { name: "대명2동", phone: "053-664-3811", addr: "대구광역시 남구 명덕로32길 30" },
+  { name: "대명3동", phone: "053-664-3831", addr: "대구광역시 남구 명덕로20길 115" },
+  { name: "대명4동", phone: "053-664-3851", addr: "대구광역시 남구 두류공원로20길 19" },
+  { name: "대명5동", phone: "053-664-3871", addr: "대구광역시 남구 대명로58길 11" },
+  { name: "대명6동", phone: "053-664-3891", addr: "대구광역시 남구 대명남로 73" },
+  { name: "대명9동", phone: "053-664-3911", addr: "대구광역시 남구 큰골길 53" },
+  { name: "대명10동", phone: "053-664-3931", addr: "대구광역시 남구 대명복개로4길 166" },
+  { name: "대명11동", phone: "053-664-3951", addr: "대구광역시 남구 관문시장4길 53" }
+];
+
+const SCENARIOS = [
+  {
+    id: "care",
+    cat: "지역사회 통합돌봄",
+    q: "혼자 사는데 거동이 불편해, 돌봄 신청하면 전부 무료예요?",
+    keywords: ["통합돌봄", "돌봄", "거동", "방문", "요양", "자가진단"],
+    verdictType: "fix",
+    verdictText: "오안내 바로잡기 · 비용·자격 기준 안내",
+    title: "무조건 전액 무료가 아니며, 조사 후 소득·돌봄 필요도에 따라 연계됩니다.",
+    summary: [
+      "2026년 3월 27일 시행된 돌봄통합지원법과 남구 지역 돌봄 통합지원 조례에 따라 65세 이상 거동 불편 어르신 등에게 보건의료·요양·일상생활을 통합 연계합니다.",
+      "서비스 종류와 소득·수급 자격에 따라 무료 지원 또는 본인부담이 발생하므로 '무조건 전액 무료'라는 소문은 사실과 다릅니다.",
+      "남구 통합돌봄 자가진단 QR 또는 관할 동 행정복지센터 복지팀에서 먼저 대상자 확인을 받으실 수 있습니다."
+    ],
+    sourceTitle: "근거: 의료·요양 등 지역 돌봄의 통합지원에 관한 법률 및 대구광역시 남구 지역 돌봄 통합지원에 관한 조례",
+    sourceBody: "지원 대상: 노쇠·질병·장애 등으로 일상생활 유지가 어려운 65세 이상 노인 및 65세 미만 심한 장애인. 상태: 시행 중 (2026. 3. 27. 전면 시행).",
+    updatedTag: ""
+  },
+  {
+    id: "shingles",
+    cat: "대상포진 예방접종",
+    q: "남구 65세 이상은 다 공짜로 대상포진 맞는다던데?",
+    keywords: ["대상포진", "예방접종", "주사", "백신", "공짜"],
+    verdictType: "fix",
+    verdictText: "오안내 바로잡기 · 취약계층 우선 지원",
+    title: "남구 65세 이상 전원 무료가 아니라 취약계층 우선 지원 기준입니다.",
+    summary: [
+      "대구광역시 대상포진 예방접종 지원 조례 기준상, 대구시에 1년 이상 거주한 만 65세 이상 국민기초생활수급자 등 취약계층을 우선 지원합니다.",
+      "일반 65세 이상 주민은 지정 의료기관에서 유료로 접종해야 하며, 전 주민 무료 여부는 조례 개정과 예산 반영 전까지 추정 안내하지 않습니다.",
+      "방문 전 남구 보건소나 관할 동 행정복지센터에 본인 지원 대상 여부를 먼저 확인하시기 바랍니다."
+    ],
+    sourceTitle: "근거: 대구광역시 대상포진 예방접종 지원에 관한 조례 및 남구 보건소 안내",
+    sourceBody: "대구시에 1년 이상 주민등록을 두고 거주하는 만 65세 이상 국민기초생활수급자 등 우선 지원. 일반 주민은 위탁의료기관 유료 접종. 상태: 시행 중 (2026. 11. 기준).",
+    updatedTag: ""
+  },
+  {
+    id: "solo",
+    cat: "1인 가구·고독사 예방",
+    q: "대명동 혼자 사는 노인인데 집 수리랑 안부 전화 신청은 어디서?",
+    keywords: ["혼자", "1인", "이룸채", "집수리", "안부", "고독사", "안심올케어", "경로당"],
+    verdictType: "ok",
+    verdictText: "근거 확인 안내 · 남구 맞춤 돌봄 연계",
+    title: "관할 동 행정복지센터에서 1인 가구 돌봄·주거환경 개선을 함께 신청할 수 있습니다.",
+    summary: [
+      "위기가구·고독사 위험 1인 가구는 'AI 안심올케어·스마트 돌봄플러그' 및 '마음건강충전in남구'(건강음료 배달 안부 확인) 연계 대상이 될 수 있습니다.",
+      "간단한 집수리·생활 불편은 남구 '일사천리 복지기동단'을 통해 동 행정복지센터에서 상담·접수합니다.",
+      "주거와 자립을 함께 지원하는 남구 특화 모델 '이룸채' 입주·자산형성 사업 문의도 주소지 동 복지팀에서 안내합니다."
+    ],
+    sourceTitle: "근거: 대구 남구 1인 가구 고독사 예방·스마트 돌봄 및 특화 복지('이룸채'·'일사천리 복지기동단') 안내",
+    sourceBody: "남구 1인 세대 비중 53.50%(2026. 10. 기준). AI 안심올케어, 생성형 AI 안부확인(봉덕3동 등 선도), 일사천리 복지기동단, 이룸채 운영 중. 상태: 시행 중.",
+    updatedTag: ""
+  },
+  {
+    id: "veteran",
+    cat: "보훈수당 조례",
+    q: "국가유공자 배우자인데 남구 보훈수당 얼마나 받아요?",
+    keywords: ["보훈", "국가유공자", "보훈수당", "참전", "배우자"],
+    verdictType: "ok",
+    verdictText: "근거 확인 안내 · 조례 및 최신 예산 기준 확인",
+    title: "남구 국가보훈대상자 예우 및 지원 조례에 따라 지급 요건·예산을 확인해야 합니다.",
+    summary: [
+      "대구광역시 남구 국가보훈대상자 예우 및 지원에 관한 조례에 근거해 등록된 국가보훈대상자와 유족에게 보훈예우수당 등을 지원합니다.",
+      "실제 지급액과 연령·거주기간·선순위 유족 요건은 연도별 구 예산 및 조례 개정 여부에 따라 달라질 수 있어 단정 금액 안내를 피하고 있습니다.",
+      "국가유공자 확인원과 신분증을 지참해 관할 동 행정복지센터 또는 남구청 복지정책과로 문의하시면 정확한 금액을 안내받을 수 있습니다."
+    ],
+    sourceTitle: "근거: 대구광역시 남구 국가보훈대상자 예우 및 지원에 관한 조례",
+    sourceBody: "국가보훈부 등록 독립·국가유공자 및 선순위 유족 대상 예우·수당 지급 근거 규정. 구체적 지급액·요건은 당해 연도 예산 및 창구 확인 기준.",
+    updatedTag: ""
+  },
+  {
+    id: "rumor",
+    cat: "미확인 소문 차단",
+    q: "남구청에서 75세 이상 병원비 전액 현금으로 준다던데?",
+    keywords: ["병원비", "현금", "전액", "75세", "10만원", "상품권"],
+    verdictType: "hold",
+    verdictText: "근거 미확인 · 추측 답변 보류 및 창구 연결",
+    title: "2026년 11월 기준 남구 공식 고시에서 확인되지 않는 내용입니다.",
+    summary: [
+      "'75세 이상 병원비 전액 현금 지급'은 대구광역시 남구 조례·고시·공고 위키에서 확인되지 않습니다.",
+      "근거가 강제된 남구바로 시스템은 확인되지 않은 제도를 임의로 지어내지 않고 답변을 보류합니다.",
+      "실제 지원 가능한 의료비·긴급복지 제도는 아래 관할 동 행정복지센터 복지팀에서 바로 확인해 드리겠습니다."
+    ],
+    sourceTitle: "근거 대조 결과: 남구·대구 로컬 위키 내 일치 조례·고시 없음 (가드레일 보류 작동)",
+    sourceBody: "유사도·키워드 검증 결과 공식 조례 근거 미달. AI기본법 및 근거 강제 원칙에 따라 추측 생성을 차단하고 담당 창구 번호만 제공합니다.",
+    updatedTag: ""
+  }
+];
+
+const APPROVAL_QUEUE = [
+  {
+    id: "upd1",
+    title: "[고시 연동] 2026 남구 지역사회 통합돌봄 전수조사 및 방문 발굴 안내 보강",
+    targetId: "care",
+    dept: "남구청 복지정책과 · 13개 동 공통",
+    oldText: "자가진단 QR 또는 동 행정복지센터 방문 상담 안내",
+    newText: "자가진단 QR + 거동불편 어르신 대상 동 행정복지센터 방문 전수조사(찾아가는 발굴) 예약 안내 추가",
+    summaryAdd: "거동이 어려워 센터 방문이 힘든 분은 관할 동에 전화하시면 방문 확인·전수조사 연계도 가능합니다.",
+    sourceAdd: " [2026. 11. 27. 남구청 고시 동기화 반영: 방문 발굴 연계 추가]",
+    approved: false
+  },
+  {
+    id: "upd2",
+    title: "[사업 연동] 남구 스마트경로당 디지털 교육 및 생활 안전 프로그램 안내 반영",
+    targetId: "solo",
+    dept: "남구청 어르신장애인과 · 스마트경로당",
+    oldText: "1인 가구 안부확인·집수리 연계만 표시",
+    newText: "스마트경로당 화상 디지털 교육·보이스피싱 예방·생활안전 안내 연계 추가",
+    summaryAdd: "가까운 남구 스마트경로당에서도 비대면 건강·디지털 교육과 보이스피싱 예방 안내를 함께 받으실 수 있습니다.",
+    sourceAdd: " [2026. 11. 27. 스마트경로당 운영 고시 동기화 반영]",
+    approved: false
+  }
+];
+
+let currentScenarioId = "care";
+let largeMode = false;
+
+function init() {
+  const dongSel = document.getElementById("dongSelect");
+  const flyerSel = document.getElementById("flyerDong");
+  DONGS.forEach((d, idx) => {
+    const opt1 = document.createElement("option");
+    opt1.value = idx;
+    opt1.textContent = `${d.name} 행정복지센터 (${d.phone})`;
+    dongSel.appendChild(opt1);
+
+    const opt2 = document.createElement("option");
+    opt2.value = idx;
+    opt2.textContent = `${d.name} 행정복지센터`;
+    flyerSel.appendChild(opt2);
+  });
+
+  renderScenarioButtons();
+  selectScenario("care");
+  onDongChange();
+  runRuleEngine();
+  renderQueue();
+  renderFlyer();
+}
+
+function renderScenarioButtons() {
+  const wrap = document.getElementById("scenarioButtons");
+  wrap.innerHTML = "";
+  SCENARIOS.forEach(s => {
+    const btn = document.createElement("button");
+    btn.className = "scenario-btn" + (s.id === currentScenarioId ? " active" : "");
+    btn.onclick = () => selectScenario(s.id);
+    btn.innerHTML = `<div class="scenario-cat">${s.cat} ${s.updatedTag ? "· 최신 고시 반영" : ""}</div><div class="scenario-q">"${s.q}"</div>`;
+    wrap.appendChild(btn);
+  });
+}
+
+function selectScenario(id) {
+  currentScenarioId = id;
+  const s = SCENARIOS.find(x => x.id === id) || SCENARIOS[0];
+  document.getElementById("queryInput").value = s.q;
+
+  const badge = document.getElementById("verdictBadge");
+  badge.className = "verdict-badge " + (s.verdictType === "fix" ? "verdict-fix" : s.verdictType === "ok" ? "verdict-ok" : "verdict-hold");
+  badge.textContent = s.verdictText + (s.updatedTag ? " (공무원 승인 최신 반영)" : "");
+
+  document.getElementById("answerTitle").textContent = s.title;
+  const ul = document.getElementById("answerSummary");
+  ul.innerHTML = "";
+  s.summary.forEach(line => {
+    const li = document.createElement("li");
+    li.textContent = line;
+    ul.appendChild(li);
+  });
+
+  const src = document.getElementById("sourceBox");
+  src.innerHTML = `<strong>${s.sourceTitle}</strong><br>${s.sourceBody}`;
+  renderScenarioButtons();
+}
+
+function handleFreeQuery() {
+  const raw = document.getElementById("queryInput").value.trim();
+  if (!raw) return;
+  let best = SCENARIOS[4]; // default guardrail hold
+  let maxHit = 0;
+  SCENARIOS.forEach(s => {
+    let hit = 0;
+    s.keywords.forEach(k => { if (raw.includes(k)) hit++; });
+    if (hit > maxHit) {
+      maxHit = hit;
+      best = s;
+    }
+  });
+  currentScenarioId = best.id;
+  selectScenario(best.id);
+  document.getElementById("queryInput").value = raw;
+}
+
+function resetQuery() {
+  document.getElementById("queryInput").value = "";
+  selectScenario("care");
+}
+
+function onDongChange() {
+  const idx = parseInt(document.getElementById("dongSelect").value, 10) || 0;
+  const d = DONGS[idx];
+  document.getElementById("dongLabel").textContent = `선택한 창구: ${d.name} 행정복지센터 복지팀`;
+  document.getElementById("dongPhone").textContent = d.phone;
+  document.getElementById("dongAddr").textContent = d.addr;
+}
+
+function toggleSource() {
+  document.getElementById("sourceBox").classList.toggle("hidden");
+}
+
+function toggleLarge() {
+  largeMode = !largeMode;
+  document.body.classList.toggle("large-mode", largeMode);
+  document.getElementById("btnLarge").textContent = largeMode ? "기본 글씨로" : "큰 글씨 켜기";
+}
+
+function switchMode(mode) {
+  const isCitizen = mode === "citizen";
+  document.getElementById("citizenView").classList.toggle("hidden", !isCitizen);
+  document.getElementById("officerView").classList.toggle("hidden", isCitizen);
+  document.getElementById("tabCitizen").classList.toggle("active", isCitizen);
+  document.getElementById("tabOfficer").classList.toggle("active", !isCitizen);
+}
+
+function simulateVoice() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    try {
+      const rec = new SpeechRecognition();
+      rec.lang = "ko-KR";
+      rec.onresult = (e) => {
+        document.getElementById("queryInput").value = e.results[0][0].transcript;
+        handleFreeQuery();
+      };
+      rec.onerror = () => {
+        document.getElementById("queryInput").value = "남구 65세 이상은 다 공짜로 대상포진 맞는다던데?";
+        handleFreeQuery();
+      };
+      rec.start();
+      return;
+    } catch (e) {}
+  }
+  document.getElementById("queryInput").value = "남구 65세 이상은 다 공짜로 대상포진 맞는다던데?";
+  handleFreeQuery();
+}
+
+function readAloud() {
+  if (!("speechSynthesis" in window)) {
+    alert("현재 브라우저에서 음성 읽기 기능을 지원하지 않습니다.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const title = document.getElementById("answerTitle").textContent;
+  const items = Array.from(document.querySelectorAll("#answerSummary li")).map(li => li.textContent).join(" ");
+  const utt = new SpeechSynthesisUtterance(title + " " + items);
+  utt.lang = "ko-KR";
+  utt.rate = 0.88;
+  window.speechSynthesis.speak(utt);
+}
+
+function alertCall() {
+  const idx = parseInt(document.getElementById("dongSelect").value, 10) || 0;
+  const d = DONGS[idx];
+  alert(`${d.name} 행정복지센터 복지팀(${d.phone})으로 연결합니다. (데모 시연 안내)`);
+}
+
+function runRuleEngine() {
+  const by = parseInt(document.getElementById("birthYear").value, 10) || 1958;
+  const tier = document.getElementById("incomeTier").value;
+  const need = document.getElementById("careNeed").value;
+  const age2026 = 2026 - by;
+
+  const shinglesOk = (age2026 >= 65 && tier === "basic");
+  const careOk = (age2026 >= 65 && need === "solo_care");
+
+  const out = document.getElementById("ruleOutput");
+  out.innerHTML = `
+    <div class="rule-item"><strong>기준 계산 나이:</strong> 2026년 기준 만 ${age2026}세 (${by}년생)</div>
+    <div class="rule-item"><strong>남구 지역사회 통합돌봄:</strong> ${careOk ? "우선 상담 대상 (65세 이상·돌봄 필요, 자가진단 QR/동 상담 연계)" : (age2026 >= 65 ? "거동·질병 어려움 발생 시 상담 가능" : "65세 미만은 심한 장애인 기준 적용")}</div>
+    <div class="rule-item"><strong>어르신 대상포진 예방접종:</strong> ${shinglesOk ? "취약계층(65세 이상·기초수급 등) 무료 지원 우선 대상 확인 필요" : "조례상 무료 지원 대상 아님 (일반 위탁의료기관 유료)"}</div>
+    <div class="rule-item"><strong>1인 가구 안부·주거 지원:</strong> ${need === "solo_care" ? "AI 안심올케어·일사천리 복지기동단 동 상담 연계 대상" : "필요 시 관할 동 복지팀 일반 상담"}</div>
+  `;
+}
+
+function renderQueue() {
+  const wrap = document.getElementById("approvalQueue");
+  wrap.innerHTML = "";
+  let pending = 0;
+  APPROVAL_QUEUE.forEach(item => {
+    if (!item.approved) pending++;
+    const div = document.createElement("div");
+    div.className = "queue-card";
+    div.innerHTML = `
+      <div class="queue-head">
+        <div>
+          <span class="status-tag ${item.approved ? "st-approved" : "st-pending"}">${item.approved ? "반영 완료" : "승인 대기"}</span>
+          <strong style="margin-left:8px;">${item.title}</strong>
+        </div>
+        <div style="display:flex; gap:8px;">
+          ${item.approved
+            ? `<button class="btn btn-light" onclick="switchMode('citizen'); selectScenario('${item.targetId}')">시민 화면에서 확인</button>`
+            : `<button class="btn btn-blue" onclick="approveUpdate('${item.id}')">승인 후 즉시 반영</button>`
+          }
+        </div>
+      </div>
+      <div class="muted">소관: ${item.dept}</div>
+      <div class="diff-box">
+        <div><strong>기존 위키:</strong> ${item.oldText}</div>
+        <div style="color:var(--blue-dark); margin-top:4px;"><strong>변경 제안:</strong> ${item.newText}</div>
+      </div>
+    `;
+    wrap.appendChild(div);
+  });
+  document.getElementById("pendingCount").textContent = `${pending}건`;
+}
+
+function approveUpdate(id) {
+  const item = APPROVAL_QUEUE.find(x => x.id === id);
+  if (!item || item.approved) return;
+  item.approved = true;
+  const sc = SCENARIOS.find(s => s.id === item.targetId);
+  if (sc) {
+    sc.summary.push(item.summaryAdd);
+    sc.sourceBody += item.sourceAdd;
+    sc.updatedTag = "반영 완료";
+  }
+  const approvedTotal = APPROVAL_QUEUE.filter(x => x.approved).length;
+  document.getElementById("syncBadge").textContent = `기준일: 2026. 11. 27. · 고시 승인 ${approvedTotal}건 실시간 반영됨`;
+  renderQueue();
+  renderScenarioButtons();
+  if (currentScenarioId === item.targetId) selectScenario(item.targetId);
+}
+
+function renderFlyer() {
+  const idx = parseInt(document.getElementById("flyerDong").value, 10) || 0;
+  const d = DONGS[idx];
+  document.getElementById("flyerBox").innerHTML = `
+    <div class="flyer-header">
+      <div style="font-size:12px;">대구광역시 남구 · ${d.name} 행정복지센터 공식 안내</div>
+      <div style="font-size:20px; font-weight:700; margin-top:2px;">복지·돌봄 소문, '남구바로'로 바로 확인하세요</div>
+    </div>
+    <p style="font-size:15px;"><strong>1. 앱 설치·로그인 없이</strong> 스마트폰 카메라로 공식 안내판 QR을 비추면 큰 글씨·음성 화면이 열립니다.</p>
+    <p style="font-size:15px;"><strong>2. 통합돌봄·대상포진·집수리</strong> 지원 대상을 남구 공식 조례로 즉시 확인해 드립니다.</p>
+    <p style="font-size:15px; margin-bottom:0;"><strong>3. 직접 문의:</strong> ${d.name} 행정복지센터 복지팀 <strong>${d.phone}</strong> (${d.addr})</p>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>
